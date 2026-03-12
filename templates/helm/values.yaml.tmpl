@@ -1,0 +1,38 @@
+replicaCount: {{ .ReplicaCount }}
+
+image:
+  repository: {{ .ImageRepo }}
+  tag: {{ .ImageTag }}
+  pullPolicy: IfNotPresent
+
+service:
+  type: ClusterIP
+  port: {{ .ServicePort }}
+
+resources:
+  limits:
+    cpu: 500m
+    memory: 512Mi
+  requests:
+    cpu: 100m
+    memory: 128Mi
+
+ingress:
+  enabled: false
+  className: ""
+  annotations: {}
+  hosts:
+    - host: example.local
+      paths:
+        - path: /
+          pathType: Prefix
+  tls: []
+
+autoscaling:
+  enabled: true
+  minReplicas: 2
+  maxReplicas: 10
+  targetCPUUtilizationPercentage: 80
+
+env: []
+
